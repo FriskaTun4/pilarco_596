@@ -38,11 +38,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       _display = '0';
       _firstOperand = '';
 
-_operator = '';
+      _operator = '';
 
-_shouldResetDisplay = false;
+      _shouldResetDisplay = false;
 
-_expression = '';
+      _expression = '';
     });
   }
 
@@ -60,23 +60,19 @@ _expression = '';
   //     -> Append number to _display
   // ============================================================
   void _onNumberPressed(String number) {
-   setState(() {
-     if (_display == '0' || _shouldResetDisplay) {
+    setState(() {
+      if (_display == '0' || _shouldResetDisplay) {
+        // REPLACE: set _display to the new number
 
-  // REPLACE: set _display to the new number
+        _display = number;
 
-  _display = number;
+        _shouldResetDisplay = false;
+      } else {
+        // APPEND: add number to existing display
 
-  _shouldResetDisplay = false;
-
-} else {
-
-  // APPEND: add number to existing display
-
-  _display += number;
-
-}
-   });
+        _display += number;
+      }
+    });
   }
 
   // ============================================================
@@ -95,17 +91,12 @@ _expression = '';
   void _onDecimalPressed() {
     setState(() {
       if (_shouldResetDisplay) {
+        _display = '0.';
 
-  _display = '0.';
-
-  _shouldResetDisplay = false;
-
-}
-else if (!_display.contains('.')) {
-
-  _display += '.';
-
-}
+        _shouldResetDisplay = false;
+      } else if (!_display.contains('.')) {
+        _display += '.';
+      }
     });
   }
 
@@ -152,7 +143,8 @@ else if (!_display.contains('.')) {
     double radius = double.tryParse(_display) ?? 0;
     double area = pi * radius * radius;
     double circumference = 2 * pi * radius;
-    _expression = 'r=$radius | Area=${area.toStringAsFixed(2)} | C=${circumference.toStringAsFixed(2)}';
+    _expression =
+        'r=$radius | Area=${area.toStringAsFixed(2)} | C=${circumference.toStringAsFixed(2)}';
     _display = area.toStringAsFixed(2);
     _shouldResetDisplay = true;
   }
@@ -238,6 +230,7 @@ else if (!_display.contains('.')) {
         .replaceAll(RegExp(r'\.$'), '');
   }
 
+  //sadadsad
   // Build Calculator Button
   Widget _buildButton(
     String text, {
@@ -274,6 +267,7 @@ else if (!_display.contains('.')) {
     );
   }
 
+  //dasdisajd
   // ============================================================
   // UI BUILD METHOD (Do not modify)
   // ============================================================
