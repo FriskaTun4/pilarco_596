@@ -36,7 +36,7 @@ class _RegisterPageState extends State<RegisterPage> {
     setState(() {
       isLoading = true;
     });
-    +
+
     final result = await controller.register(
       usernameController.text.trim(),
       passwordController.text.trim(),
